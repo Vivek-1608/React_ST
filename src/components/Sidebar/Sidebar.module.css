@@ -1,0 +1,13 @@
+.sidebar {
+  background: #1e1e1e;
+  color: white;
+  padding: 20px;
+}
+
+.node {
+  background: #333;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
