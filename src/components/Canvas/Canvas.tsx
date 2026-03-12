@@ -14,7 +14,17 @@ import type { Node, Edge, Connection } from "reactflow";
 import { useCallback } from "react";
 import { v4 as uuid } from "uuid";
 
+import TriggerNode from "../Nodes/TriggerNode";
+import ActionNode from "../Nodes/ActionNode";
+import ConditionNode from "../Nodes/ConditionNode";
+
 import styles from "./Canvas.module.css";
+
+const nodeTypes = {
+  trigger: TriggerNode,
+  action: ActionNode,
+  condition: ConditionNode
+};
 
 const initialNodes: Node[] = [];
 const initialEdges: Edge[] = [];
@@ -49,9 +59,9 @@ function FlowCanvas() {
 
     const newNode: Node = {
       id: uuid(),
+      type: type,
       position,
-      data: { label: `${type} node` },
-      type: "default"
+      data: { label: `${type} node` }
     };
 
     setNodes((nds) => [...nds, newNode]);
@@ -62,6 +72,7 @@ function FlowCanvas() {
       <ReactFlow
         nodes={nodes}
         edges={edges}
+        nodeTypes={nodeTypes}
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         onConnect={onConnect}
